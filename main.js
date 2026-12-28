@@ -108,7 +108,6 @@ function tick(ms){
   if(!reduced)requestAnimationFrame(tick)
 }
 stage.addEventListener('click',e=>{
-  if(e.target.closest('#delivery'))return
   const button=e.target.closest('button')
   if(button){
     const answer=button.textContent.trim()
