@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffbfbd">
+<meta property="og:image" content="https://purpledie1.github.io/kotik-dlya-tebya/preview.png">
+<meta property="og:title" content="Это тебе! 🌸">
+<meta property="og:description" content="Тебя ждёт котёнок с маленьким сюрпризом.">
+<title>Это тебе! 🌸</title>
+<meta name="description" content="Тебя ждёт котёнок с маленьким сюрпризом.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='84' font-size='84'%3E🌸%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Round;src:url(ru.woff2);unicode-range:U+0400-04FF;font-weight:200 1000;font-display:swap}
+@font-face{font-family:Round;src:url(base.woff2);font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;color:#693b39;font-family:Round,system-ui,sans-serif;background:#ffbfbd;overflow:hidden}
+main{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 49%,#fff5cd,transparent 58%),linear-gradient(#ffb7bd,#ffddbf 47%,#fff3c8 67%)}
+canvas,#sky,#air{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#sky{animation:breeze 12s ease-in-out infinite alternate;width:104%;left:-2%}
+@keyframes breeze{from{transform:translateX(-1.6%)}to{transform:translateX(1.6%)}}
+#scene{cursor:pointer;pointer-events:auto;touch-action:manipulation}
+button{color:inherit;border:none;cursor:pointer;font:inherit;display:flex;align-items:center;justify-content:center;transition:transform .18s,box-shadow .18s;touch-action:manipulation}
+button:active{transform:scale(.94) translateY(3px)}
+button:focus-visible{outline:3px solid #88403d;outline-offset:5px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.round{position:absolute;top:calc(env(safe-area-inset-top) + clamp(14px,3vh,34px));width:clamp(42px,6vh,52px);aspect-ratio:1;border-radius:50%;background:#fffcf0bd;box-shadow:0 3px 0 #af4e5219,inset 0 1px 2px #fff;color:#8d4945}
+.round svg{width:53%}
+#share{left:max(5vw,env(safe-area-inset-left))}
+#again{right:max(5vw,env(safe-area-inset-right))}
+h1{pointer-events:none;position:absolute;top:16%;left:50%;margin:0;transform:translate(-50%,-50%) rotate(-5deg);white-space:nowrap;font-size:min(14.7vw,8.2dvh);line-height:1.2;font-weight:1000;letter-spacing:-.048em;color:#783c3e;text-shadow:0 .065em #fff5dc;animation:pop .55s both}
+h1 svg{position:absolute;background:none;height:.52em;right:-.62em;top:.06em;stroke:#e56569;stroke-width:3.7}
+h1 svg:first-child{left:-.66em;transform:scaleX(-1) rotate(15deg);top:.35em}
+@keyframes pop{0%{scale:.75;opacity:0}70%{scale:1.06}100%{scale:1}}
+footer{position:absolute;bottom:max(7%,env(safe-area-inset-bottom));width:100%;display:flex;justify-content:center;pointer-events:none}
+#take{pointer-events:auto;border-radius:99px;background:linear-gradient(#ff8294,#fa5574);border:2px solid #fff9e7;box-shadow:inset 0 3px 1px #ffafb4,0 5px 0 #dc435d,0 12px 22px #81332d36;color:white;text-shadow:0 2px #cf35545c;font-weight:900;font-size:clamp(17px,min(5.2vw,2.7dvh),24px);gap:.5em;letter-spacing:-.02em;padding:0 1.48em;height:3.05em}
+#take svg{width:1.18em;fill:white;stroke-width:1.5;filter:drop-shadow(0 2px 0 #cf35545c);animation:pulse 2s infinite}
+@keyframes pulse{45%,65%{transform:scale(1.15)}55%{transform:scale(.98)}}
+#toast{position:absolute;left:50%;transform:translateX(-50%);top:3%;background:#fffcea;border-radius:30px;padding:10px 18px;font-weight:850;font-size:14px;white-space:nowrap}
+#still{position:absolute;left:50%;top:75.9%;transform:translate(-50%,-75.9%);width:min(97.8%,46.2dvh);display:none;pointer-events:none}
+@media(min-aspect-ratio:1/1){h1{top:12%;font-size:8.6dvh}footer{bottom:6%}#share{left:3vw}#again{right:3vw}}
+@media(max-height:530px){#take{font-size:15px;height:2.56em}footer{bottom:4%}.round{width:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body><main>
+<div id="sky"></div>
+<canvas id="grass"></canvas>
+<canvas id="scene" aria-label="Рыжий котёнок бежит с розовым цветочком"></canvas>
+<img id="still" alt="Котёнок с цветочком">
+<canvas id="air"></canvas>
+<h1 aria-live="polite"><svg viewBox="0 0 32 32"><path d="M5 14 9 4m4 15 11-9m-6 16 10-1"/></svg><span>Это тебе!</span><svg viewBox="0 0 32 32"><path d="M5 14 9 4m4 15 11-9m-6 16 10-1"/></svg></h1>
+<button class="round" id="share" aria-label="Поделиться открыткой"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg></button>
+<button class="round" id="again" aria-label="Посмотреть сначала"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7.5M4 4v6h6"/></svg></button>
+<footer><button id="take"><svg viewBox="0 0 24 24"><path d="M12 21S2 15 2 8.6C2 3 8.9 1.1 12 6c3.1-4.9 10-3 10 2.6C22 15 12 21 12 21Z"/></svg><span>Забрать цветочек</span></button></footer>
+<div id="toast" role="status" hidden></div>
+</main><script src="kitten.js"></script></body></html>
+
