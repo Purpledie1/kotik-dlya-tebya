@@ -89,13 +89,15 @@ export function burst(t,x,y,count){
   particles.push({x,y,vx:sin(a)*(1+random()*3),vy:-1.9+cos(a)*(1+random()*2),s:.05+random()*.13,k:i%3,born:t})
  }
 }
-export function draw(t,done){
+export function resetParticles(){particles=[]}
+export function draw(t,done,sad=0,unsure=0){
  const c=ctx;c.clearRect(0,0,w,h)
  for(let [x,y,z,j] of decor){
   let X=x*w+sin(t*.72+j*78)*u*.2,Y=((y+t*(.016+.011*z))%1)*h
   c.save();c.translate(X,Y);c.rotate(t+j*35)
   oval(c,0,0,(.015+j*.05)*u,(.004+.025*z)*u,j<.45?'#fff9d9cc':'#ff97a8ae');c.restore()
  }
+ c.save();c.globalAlpha=Math.max(0,1-sad*1.6-.42*Math.min(1,unsure*2))
  for(let [x,y,z] of [[-1.42,.37,.14],[1.38,.29,.1],[1.6,.47,.16],[-1.60,.55,.09],[-1.18,.244,.065]]){
    heart(c,w/2+u*(x+.04*sin(t*1.2+y*45)),h*y+u*.06*sin(t*1.8+x*12),z*u*(1+.07*cos(t*3+x)),.27*x)
  }
@@ -103,6 +105,18 @@ export function draw(t,done){
   c.save();c.translate(w/2+x*u,h*y);let s=u*(.067+.032*sin(t*3+x*21+y*34))
   c.scale(s,s*1.23);c.fillStyle='#fffef1';c.beginPath();c.moveTo(0,-1)
   for(let j=0;j<4;j++){c.quadraticCurveTo(.1,-.1,1,0);c.rotate(PI/2)}c.fill();c.restore()
+ }
+ c.restore()
+ // Little puffs trail the kitten across the meadow.
+ if(sad>2.17&&sad<4.4){
+  for(let i=0;i<13;i++){
+   const k=i/13,d=(sad-2.17-1.77*k)/.55
+   if(d<0||d>1)continue
+   const x=w/2-(w/2+.94*u)*k**1.25+.22*u*d,y=.759*h-(1.29*k+d*.33)*u
+   c.globalAlpha=.61*(1-d)
+   for(let j=0;j<3;j++)oval(c,x+.1*u*j,y+sin(j*3.88)*u*.046,u*(.055+.121*d),u*(.043+.103*d),'#fffae8')
+  }
+  c.globalAlpha=1
  }
  particles=particles.filter(p=>t-p.born<2.1)
  for(let p of particles){
