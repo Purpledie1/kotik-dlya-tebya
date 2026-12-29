@@ -58,6 +58,13 @@ button:focus-visible{outline:3px solid #88403d;outline-offset:4px}
  footer{bottom:4.7%}button{height:36px;font-size:17px}
  #choices{width:320px}
 }
+#info{position:fixed;right:max(0px,env(safe-area-inset-right));bottom:max(0px,env(safe-area-inset-bottom));width:42px;height:42px;padding:10px;background:transparent;border:0;box-shadow:none}
+#info svg{width:100%;height:100%;color:#634434;filter:drop-shadow(0 1px 2px #43622436)}
+dialog{max-width:min(360px,92vw);border:0;border-radius:26px;padding:23px;background:#fff9ed;color:#623633;line-height:1.4;font-weight:650}
+dialog::backdrop{background:#4229335c}
+dialog h2,dialog p{margin:0 0 .76em}
+dialog a{color:#932d4c}
+dialog button{width:100%;font-size:17px;height:44px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -76,4 +83,12 @@ button:focus-visible{outline:3px solid #88403d;outline-offset:4px}
 <button id="replay" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7.5M4 4v6h6"/></svg><span>Ещё раз</span></button>
 </div>
 </footer>
-</main><script src="kitten.js?v=3"></script></body></html>
+</main>
+<button id="info" aria-label="Как отправляются ответы" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fffbed" fill-opacity=".92"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/><path d="M11 11h1v6m-2 0h4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<dialog id="about" aria-labelledby="about-title">
+<h2 id="about-title">Об открытке</h2>
+<p>Автор получает по почте каждое нажатие на сцену или кнопку ответа и повтора. В письме есть действие, фраза на экране, номер нажатия и время по Иркутску.</p>
+<p>Письма отправляет <a href="https://contactform.dev/legal/privacy" target="_blank" rel="noopener noreferrer">ContactForm</a>. Сервис также обрабатывает адрес страницы, страну, сведения о браузере и хеш IP-адреса. Записи хранятся в сервисе до 30 дней.</p>
+<form method="dialog"><button>Закрыть</button></form>
+</dialog>
+<script src="kitten.js?v=4"></script></body></html>

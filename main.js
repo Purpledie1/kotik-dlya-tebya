@@ -5,6 +5,7 @@ import {notify} from './notify.js'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const canvas=$('#scene'),still=$('#still'),stage=$('main'),title=$('h1'),phrase=$('h1 span')
 const yes=$('#yes'),no=$('#no'),replay=$('#replay'),choices=$('#choices')
+$('#info').addEventListener('click',()=>$('#about').showModal())
 const compliments=['Ты самая\nкрасивая!','От твоей улыбки\nцветы цветут!','Ты моё\nсолнышко!']
 const descriptions={
   intro:'Котёнок подбегает к цветам и срывает розовый цветок.',
