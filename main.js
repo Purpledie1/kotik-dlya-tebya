@@ -5,7 +5,6 @@ import {notify} from './notify.js'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const canvas=$('#scene'),still=$('#still'),stage=$('main'),title=$('h1'),phrase=$('h1 span')
 const yes=$('#yes'),no=$('#no'),replay=$('#replay'),choices=$('#choices')
-const compliments=['Ты самая\nкрасивая!','От твоей улыбки\nцветы цветут!','Ты моё\nсолнышко!']
 const descriptions={
   intro:'Котёнок подбегает к цветам и срывает розовый цветок.',
   ask:'Котёнок протягивает тебе цветочек.',
@@ -15,7 +14,7 @@ const descriptions={
 }
 const clamp=x=>Math.min(1,Math.max(0,x))
 let w=0,h=0,u=1,cat,time=0,age=0,elapsed=0,last=null,look=0,target=0
-let state='intro',spoken=-8,petted=-8,fromUnsure=false,compliment=0,nextLine=0
+let state='intro',spoken=-8,petted=-8,fromUnsure=false
 let stillName='',fastForward=false
 function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight
@@ -55,8 +54,7 @@ function change(to){
     no.textContent='Да, уверена'
     buttons()
   }else if(state==='happy'){
-    compliment=0;nextLine=3.45
-    say(compliments[0])
+    say('Ура!')
     if(!reduced)burst(time,w*.5+u*.88,h*.52,48)
     $('#replay span').textContent='Ещё раз'
   }else{
@@ -69,14 +67,7 @@ function change(to){
 }
 function advance(){
   if(state==='intro'&&age>=2.64){change('ask');return}
-  if(state==='happy'){
-    if(elapsed>=nextLine&&!reduced){
-      compliment=(compliment+1)%compliments.length
-      say(compliments[compliment])
-      nextLine=compliment===0?Infinity:elapsed+3.45
-    }
-    if(choices.hidden&&(reduced||elapsed>1.17))buttons(true)
-  }
+  if(state==='happy'&&choices.hidden&&(reduced||elapsed>1.17))buttons(true)
   if(state==='sad'){
     if(reduced||elapsed>3.32)say('Оставлю его\nздесь…')
     if(choices.hidden&&(reduced||elapsed>4.07))buttons(true)
@@ -123,10 +114,6 @@ stage.addEventListener('click',e=>{
   if(state==='sad')return
   petted=time
   if(!reduced)burst(time,e.clientX,e.clientY,state==='happy'?17:6)
-  if(state==='happy'){
-    compliment=(compliment+1)%compliments.length
-    say(compliments[compliment]);nextLine=elapsed+3.45
-  }
   if(reduced)paint()
 })
 canvas.onpointermove=e=>target=(e.clientX/w-.5)*2
