@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#ffbfbd">
 <meta property="og:image" content="https://purpledie1.github.io/kotik-dlya-tebya/preview.png?v=2">
 <meta property="og:title" content="Примешь цветочек? 🌸">
-<meta property="og:description" content="Тебя ждёт котёнок с маленьким сюрпризом.">
+<meta property="og:description" content="Котёнок приготовил маленький сюрприз. Автор получит твои ответы и нажатия по почте.">
 <title>Примешь цветочек? 🌸</title>
-<meta name="description" content="Тебя ждёт котёнок с маленьким сюрпризом.">
+<meta name="description" content="Котёнок приготовил маленький сюрприз. Автор получит твои ответы и нажатия по почте.">
+<link rel="privacy-policy" href="https://github.com/Purpledie1/kotik-dlya-tebya#уведомления">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='84' font-size='84'%3E🌸%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Round;src:url(ru.woff2);unicode-range:U+0400-04FF;font-weight:200 1000;font-display:swap}
@@ -58,24 +59,20 @@ button:focus-visible{outline:3px solid #88403d;outline-offset:4px}
  footer{bottom:4.7%}button{height:36px;font-size:17px}
  #choices{width:320px}
 }
-#info{position:fixed;right:max(0px,env(safe-area-inset-right));bottom:max(0px,env(safe-area-inset-bottom));width:42px;height:42px;padding:10px;background:transparent;border:0;box-shadow:none}
-#info svg{width:100%;height:100%;color:#634434;filter:drop-shadow(0 1px 2px #43622436)}
-dialog{max-width:min(360px,92vw);border:0;border-radius:26px;padding:23px;background:#fff9ed;color:#623633;line-height:1.4;font-weight:650}
-dialog::backdrop{background:#4229335c}
-dialog h2,dialog p{margin:0 0 .76em}
-dialog a{color:#932d4c}
-dialog button{width:100%;font-size:17px;height:44px}
+[data-mood=invite] button{font-size:clamp(16px,min(4.7vw,2.7dvh),23px)}
+[data-mood=invite] #no{flex:1.15}
+[data-mood=invite] #choices{width:min(90vw,440px)}
+[data-mood=invite] #yes svg{animation-duration:1.45s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><main data-mood="intro">
+<body><main data-mood="intro" aria-description="Ответы и нажатия отправляются автору по почте через ContactForm.">
 <div id="sky"></div>
 <canvas id="grass"></canvas>
 <canvas id="scene" role="img" aria-label="Рыжий котёнок бежит к цветам"></canvas>
 <img id="still" alt="" hidden>
 <canvas id="air"></canvas>
-<h1 aria-live="polite" aria-atomic="true"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 14 9 4m4 15 11-9m-6 16 10-1"/></svg><span>Смотри, что
-я нашёл!</span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 14 9 4m4 15 11-9m-6 16 10-1"/></svg></h1>
+<h1 aria-live="polite" aria-atomic="true"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 14 9 4m4 15 11-9m-6 16 10-1"/></svg><span>Привет!</span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 14 9 4m4 15 11-9m-6 16 10-1"/></svg></h1>
 <footer>
 <div id="choices" hidden>
 <button id="yes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21S1 15 1 8.6C1 2.4 8.9 1.1 12 6c3.1-4.9 11-3.6 11 2.6C23 15 12 21 12 21Z"/></svg><span>Да</span></button>
@@ -84,11 +81,4 @@ dialog button{width:100%;font-size:17px;height:44px}
 </div>
 </footer>
 </main>
-<button id="info" aria-label="Как отправляются ответы" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fffbed" fill-opacity=".92"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/><path d="M11 11h1v6m-2 0h4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<dialog id="about" aria-labelledby="about-title">
-<h2 id="about-title">Об открытке</h2>
-<p>Автор получает по почте каждое нажатие на сцену или кнопку ответа и повтора. В письме есть действие, фраза на экране, номер нажатия и время по Иркутску.</p>
-<p>Письма отправляет <a href="https://contactform.dev/legal/privacy" target="_blank" rel="noopener noreferrer">ContactForm</a>. Сервис также обрабатывает адрес страницы, страну, сведения о браузере и хеш IP-адреса. Записи хранятся в сервисе до 30 дней.</p>
-<form method="dialog"><button>Закрыть</button></form>
-</dialog>
-<script src="kitten.js?v=4"></script></body></html>
+<script src="kitten.js?v=5"></script></body></html>
