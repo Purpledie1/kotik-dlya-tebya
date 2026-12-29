@@ -10,7 +10,7 @@ const descriptions={
   ask:'Котёнок протягивает тебе цветочек.',
   unsure:'Котёнок наклоняет голову и ждёт ответа.',
   happy:'Котёнок радуется и дарит тебе цветочек.',
-  sad:'Котёнок опустил уши, уронил цветочек и убежал. На цветок села бабочка.'
+  sad:'Котёнок опустил уши, уронил цветочек и убежал. Цветочек загрустил, у него на щеке появилась слезинка. На цветок села бабочка.'
 }
 const clamp=x=>Math.min(1,Math.max(0,x))
 let w=0,h=0,u=1,cat,time=0,age=0,elapsed=0,last=null,look=0,target=0
@@ -75,7 +75,7 @@ function advance(){
 }
 function fallbackFrame(){
   const view=state==='sad'?(reduced||elapsed>1.85?'flower':'sad'):state==='happy'?'happy':state==='unsure'?'unsure':'hello'
-  if(view!==stillName){still.src=view+'.png?v=2';stillName=view}
+  if(view!==stillName){still.src=view+'.png?v=8';stillName=view}
 }
 function paint(){
   const joy=state==='happy'?(reduced?2:elapsed):0

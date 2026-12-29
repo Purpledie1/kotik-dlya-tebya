@@ -132,13 +132,26 @@ export function kitten(canvas){
  line(stalk,'#66b74d',.045,[[-.992,-1.028,-.27],[-.716,-.652,-.247],[-.456,-.247,-.147],[0,0,0]])
  ball(flower,'#96d957',.126,.396,.063,.109,.274,.064).rotation.z=.64
  ball(flower,'#71c84e',.54,.33,.13,.117,.274,.079).rotation.z=-1.24
+ const petalJoints=[]
  for(let j=0;j<8;j++){
   const p=group(petals);p.rotation.z=j*PI/4
+  petalJoints.push(p)
   ball(p,j%2?'#ff7398':'#ff87a6',0,.304,0,.163,.244,.139).rotation.x=.1
  }
  ball(petals,'#ffbf2f',0,0,.124,.235,.235,.151)
- for(let s of [-1,1])ball(petals,dark,s*.09,.027,.265,.022,.032,.018)
- line(petals,'#8c441e',.011,[[-.045,-.036,.273],[0,-.068,.274],[.045,-.036,.273]])
+ const flowerEyes=[],worried=group(petals)
+ for(const s of [-1,1]){
+  const eye=group(petals,s*.09,.027,.265)
+  flowerEyes.push(eye)
+  ball(eye,dark,0,0,0,.022,.032,.018)
+  ball(worried,'#fffefa',s*.09-.01,.039,.287,.01)
+  line(worried,'#8c441e',.01,[[s*.06,.119,.253],[s*.085,.1,.25],[s*.12,.094,.242]])
+ }
+ const mouth=group(petals,0,-.054,.277)
+ line(mouth,'#783724',.012,[[-.047,.017,0],[0,-.017,0],[.047,.017,0]])
+ const dew=group(worried,.113,-.043,.283)
+ ball(dew,'#62c6ff',0,0,0,.032,.052,.026,'',earGeo)
+ ball(dew,'#fffefa',-.012,-.01,.024,.009)
 
  // The flower and its shadow stay in world space when the kitten lets go.
  const ground=shadow.clone()
@@ -246,7 +259,18 @@ export function kitten(canvas){
    flower.rotation.z=mix(mix(.666+.022*sin(3*t),.046*sin(3*t)+.828*give-.084*hurt,lift),-.535,settle)-rebound*.72
    flower.scale.setScalar(.79+.21*lift+give*.458+zoom*.32)
    stalk.scale.setScalar(1-.203*give)
-   petals.rotation.z=.108*sin(t*2.62)-give*.75-.27*(1-lift)+settle*.54
+   const wilt=ease((sad-.15)/.62)
+   mouth.scale.set(1+.12*wilt,1-2.25*wilt,1)
+   mouth.position.y=-.054-.026*wilt
+   for(const eye of flowerEyes)eye.scale.setScalar(1+.42*wilt)
+   worried.visible=wilt>0
+   worried.scale.set(wilt,wilt,1)
+   dew.position.y=-.043-.009*sin(t*2)
+   for(let j=0;j<petalJoints.length;j++){
+    const angle=j*PI/4
+    petalJoints[j].rotation.z=angle+.18*sin(angle)*wilt
+   }
+   petals.rotation.z=.108*sin(t*2.62)*(1-.73*wilt)-give*.75-.27*(1-lift)+settle*.54-.14*wilt
    petals.rotation.y=.106*cos(t*3)
    ground.position.set(mix(plantedX,0,lift),-.038+zoom*.537,-1)
    ground.scale.setScalar(mix(.49,.85,lift)+zoom*.31)
