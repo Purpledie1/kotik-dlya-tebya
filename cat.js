@@ -178,20 +178,17 @@ export function kitten(canvas){
    camera.left=-edge;camera.right=edge;camera.top=.759*h/u;camera.bottom=-.241*h/u
    camera.updateProjectionMatrix()
   },
-  frame({t,age,joy,unsure,sad,look,still,speak,pet,shy=0,wave=0,excited=false}){
+  frame({t,age,joy,unsure,sad,look,still,speak,pet}){
    const approach=clamp(age/1.82),run=(1-approach)**1.37
    const reach=ease((age-1.42)/.6),lift=ease((age-2.03)/.73),dip=reach*(1-lift)
-   const worry=ease(unsure/.5),hurt=ease(sad/.67),give=ease(joy/1.12)
-   const tilt=ease(shy)
-   const greet=ease(wave/.52)
+   const worry=ease(unsure/.5),hurt=ease(sad/.67),give=ease(joy/.8)
    const release=ease((sad-.72)/.37),drop=clamp((sad-.85)/.64)
    const turn=ease((sad-1.86)/.59),dash=clamp((sad-2.17)/1.77)
    const zoom=ease((sad-3.78)/1.1)
    const k=t*14.1+sad*1.4,st=sin(k),stride=Math.max(1-ease((approach-.77)/.23),ease(dash*6))
    const step=st*stride
    const hop=Math.max(0,sin(PI*clamp(joy/.81)))+.48*sin(PI*clamp((joy-.81)/.58))
-   const jump=excited?.32*sin(PI*clamp(wave/.74)):0
-   const bounce=still?0:.016*sin(t*3.35)+.155*st*step+.245*hop+.13*pet+jump
+   const bounce=still?0:.016*sin(t*3.35)+.155*st*step+.349*hop+.13*pet
    const x=-1.05*run+.19*sin(approach*PI*2)-.078*dip-(edge+.94)*dash**1.25
    const size=(.49+.51*(1-run))*(1-.64*dash),level=.78*run+1.29*dash
    const yaw=.55*run+.132*dip+look*.077*(1-hurt)-2.34*turn
@@ -202,8 +199,8 @@ export function kitten(canvas){
    shadow.position.set(x,level,-2);shadow.scale.setScalar(size*(1+bounce*.6))
    shadow.material.opacity=.86-bounce*1.16
    body.rotation.z=.057*step+.015*sin(2*t)-.064*dip
-   head.rotation.z=.045*sin(t*2.35)+.07*step+.059+give*.103-worry*.26-.09*dip-.128*hurt+.08*pet-.31*tilt
-   head.rotation.x=.034*sin(t*2.8)-.071*give+.18*hurt+.106*dip-.074*worry+.12*tilt
+   head.rotation.z=.045*sin(t*2.35)+.07*step+.059+give*.103-worry*.26-.09*dip-.128*hurt+.08*pet
+   head.rotation.x=.034*sin(t*2.8)-.071*give+.18*hurt+.106*dip-.074*worry
    head.rotation.y=.095*look*(1-hurt)+.016*dip-.285*turn
    tail.rotation.z=(.225*sin(4*t)+.06*give)*(1-.7*hurt)+.34*hurt-.2*dip
    smile.visible=hurt<.32;frown.visible=!smile.visible
@@ -219,32 +216,26 @@ export function kitten(canvas){
     const s=j*2-1,foot=feet[j]
     foot.rotation.x=s*step*1.14-.09;foot.rotation.z=s*(.084+give*.081)
     foot.position.y=.535+.05*s*step
-    ears[j].rotation.z=-s*(.33+.053*sin(t*3+j)+.08*step+.14*worry+.792*hurt+.073*pet+.16*tilt)
+    ears[j].rotation.z=-s*(.33+.053*sin(t*3+j)+.08*step+.14*worry+.792*hurt+.073*pet)
     ears[j].position.y=.764-.216*hurt
     brows[j].rotation.z=s*(.14-.61*worry-.91*hurt)
     brows[j].position.y=.264+.05*worry+.043*hurt
     const blink=still?0:Math.max(0,1-Math.abs(t%3.8-2.27)*9)
     eyes[j].scale.y=(1-.96*blink)*(1+worry*.09-hurt*.09)
     eyes[j].scale.x=1+.09*worry
-    lids[j].visible=(give>.42&&tilt<.42)||pet>.55;eyes[j].visible=!lids[j].visible
+    lids[j].visible=give>.42||pet>.55;eyes[j].visible=!lids[j].visible
     const loose=Math.max(1-reach,release)
     const arm=arms[j]
     arm.rotation.order='ZXY'
     arm.rotation.z=mix(-s*(.94-.32*s)+give*s*1.94-.66*dip,s*(.29-.18*hurt),loose)
     arm.rotation.x=mix(-.8,-.25-.82*s*step,loose)
     arm.position.set(mix(s*(.339+.088*give)+.155*(1-give)+.15*dip,s*.506,loose),1.235+give*.202-.185*dip,.442-.225*loose)
-    if(j===0&&greet>0){
-     arm.position.x-=.33*greet
-     arm.position.z+=.52*greet
-     arm.rotation.x=mix(arm.rotation.x,-.14,greet)
-     arm.rotation.z=mix(arm.rotation.z,-2.16+.42*sin(t*8),greet)
-    }
    }
 
    // Lift from the grass, offer it, or release it under gravity.
    const plantedX=.708,plantedY=.198
    const handX=.204+.034*sin(t*3)-.16*give+.18*dip-.058*hurt
-   const handY=.96+.041*sin(t*3)-1.51*give+bounce-.26*dip-.135*hurt-.105*tilt
+   const handY=.96+.041*sin(t*3)-1.51*give+bounce-.26*dip-.135*hurt
    const landing=clamp((sad-1.49)/.44)
    const rebound=.139*Math.abs(sin(landing*PI*2))*(1-landing)
    const settle=ease(drop)

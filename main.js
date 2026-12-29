@@ -11,14 +11,11 @@ const descriptions={
   ask:'Котёнок протягивает тебе цветочек.',
   unsure:'Котёнок наклоняет голову и ждёт ответа.',
   happy:'Котёнок радуется и дарит тебе цветочек.',
-  invite:'Котёнок смущённо наклоняет голову и приглашает на прогулку.',
-  walk:'Котёнок подпрыгивает от радости и машет лапкой.',
-  later:'Котёнок улыбается и машет лапкой на прощание.',
   sad:'Котёнок опустил уши, уронил цветочек и убежал. На цветок села бабочка.'
 }
 const clamp=x=>Math.min(1,Math.max(0,x))
 let w=0,h=0,u=1,cat,time=0,age=0,elapsed=0,last=null,look=0,target=0
-let state='intro',spoken=-8,petted=-8,fromUnsure=false,compliment=0
+let state='intro',spoken=-8,petted=-8,fromUnsure=false,compliment=0,nextLine=0
 let stillName='',fastForward=false
 function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight
@@ -32,7 +29,7 @@ function say(text){
   title.toggleAttribute('data-wide',longest>9)
   title.style.fontSize=longest>=14?'min(9.1vw,6.1dvh)':''
   spoken=time
-  if(!reduced)title.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:450,easing:'ease-out'})
+  if(!reduced)title.animate([{scale:.88,opacity:.08},{scale:1.04,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:420,easing:'ease-out'})
 }
 function buttons(end=false){
   const wasHidden=choices.hidden
@@ -46,8 +43,8 @@ function change(to){
   choices.hidden=true
   if(state==='intro'){
     age=0;fastForward=false;look=0;resetParticles()
-    if(reduced||!cat){age=4;change('ask');return}
-    say('Привет!')
+    if(reduced||!cat){age=3;change('ask');return}
+    say('Смотри, что\nя нашёл!')
   }else if(state==='ask'){
     say('Примешь\nцветочек?')
     $('#yes span').textContent='Да';no.textContent='Нет'
@@ -58,17 +55,9 @@ function change(to){
     no.textContent='Да, уверена'
     buttons()
   }else if(state==='happy'){
-    compliment=0
+    compliment=0;nextLine=3.45
     say(compliments[0])
-    if(!reduced)burst(time,w*.5+u*.88,h*.52,28)
-  }else if(state==='invite'){
-    say('Может, погуляем\nвместе?')
-    $('#yes span').textContent='Давай!'
-    no.textContent='В другой раз'
-    buttons()
-  }else if(state==='walk'||state==='later'){
-    say(state==='walk'?'Ура!\nДо встречи!':'Хорошо,\nв другой раз!')
-    if(state==='walk'&&!reduced)burst(time,w*.5,h*.48,44)
+    if(!reduced)burst(time,w*.5+u*.88,h*.52,48)
     $('#replay span').textContent='Ещё раз'
   }else{
     resetParticles()
@@ -79,35 +68,32 @@ function change(to){
   paint()
 }
 function advance(){
-  if(state==='intro'){
-    if(age>=3.9){change('ask');return}
-    if(age>=1.35)say('Я кое-что нашёл\nдля тебя…')
-  }
+  if(state==='intro'&&age>=2.64){change('ask');return}
   if(state==='happy'){
-    if(elapsed>=4.65){change('invite');return}
-    if(elapsed>=2.55)say('И ещё кое-что…')
+    if(elapsed>=nextLine&&!reduced){
+      compliment=(compliment+1)%compliments.length
+      say(compliments[compliment])
+      nextLine=compliment===0?Infinity:elapsed+3.45
+    }
+    if(choices.hidden&&(reduced||elapsed>1.17))buttons(true)
   }
-  if((state==='walk'||state==='later')&&choices.hidden&&(reduced||elapsed>1.3))buttons(true)
   if(state==='sad'){
     if(reduced||elapsed>3.32)say('Оставлю его\nздесь…')
     if(choices.hidden&&(reduced||elapsed>4.07))buttons(true)
   }
 }
 function fallbackFrame(){
-  const view=state==='sad'?(reduced||elapsed>1.85?'flower':'sad'):['happy','walk','later'].includes(state)?'happy':state==='unsure'?'unsure':'hello'
+  const view=state==='sad'?(reduced||elapsed>1.85?'flower':'sad'):state==='happy'?'happy':state==='unsure'?'unsure':'hello'
   if(view!==stillName){still.src=view+'.png?v=2';stillName=view}
 }
 function paint(){
-  const ending=state==='walk'||state==='later'
-  const joy=state==='happy'?(reduced?2:elapsed):state==='invite'||ending?5:0
-  const shy=state==='happy'?clamp((elapsed-2.45)/1.05):state==='invite'?1:ending&&!reduced?clamp(1-elapsed/.6):0
-  const wave=ending?(reduced?1:elapsed):0
+  const joy=state==='happy'?(reduced?2:elapsed):0
   const sad=state==='sad'?(reduced?6:elapsed):0
   const unsure=state==='unsure'?(reduced?1:elapsed):fromUnsure&&!reduced?Math.max(0,.5-elapsed):0
   const t=reduced?0:time
   const speak=reduced?0:Math.abs(Math.sin((time-spoken)*13))*clamp(1.09-(time-spoken))
   const pet=reduced?0:Math.sin(Math.PI*clamp((time-petted)/.64))
-  if(cat)cat.frame({t,age:age*.8,joy,unsure,sad,look,still:reduced,speak,pet,shy,wave,excited:state==='walk'})
+  if(cat)cat.frame({t,age,joy,unsure,sad,look,still:reduced,speak,pet})
   else fallbackFrame()
   draw(t,joy>=.67&&!reduced,sad,unsure)
 }
@@ -119,7 +105,7 @@ function tick(ms){
     advance()
     paint()
   }
-  if(!reduced||state==='happy')requestAnimationFrame(tick)
+  if(!reduced)requestAnimationFrame(tick)
 }
 stage.addEventListener('click',e=>{
   const button=e.target.closest('button')
@@ -127,12 +113,8 @@ stage.addEventListener('click',e=>{
     const answer=button.textContent.trim()
     notify(answer,phrase.textContent)
     if(button===replay){change('intro');return}
-    if(state==='invite'){change(button===yes?'walk':'later');return}
     if(state!=='ask'&&state!=='unsure')return
-    if(button===yes){
-      change('happy')
-      if(reduced){last=null;requestAnimationFrame(tick)}
-    }
+    if(button===yes)change('happy')
     if(button===no)change(state==='ask'?'unsure':'sad')
     return
   }
@@ -141,9 +123,9 @@ stage.addEventListener('click',e=>{
   if(state==='sad')return
   petted=time
   if(!reduced)burst(time,e.clientX,e.clientY,state==='happy'?17:6)
-  if(state==='walk'){
+  if(state==='happy'){
     compliment=(compliment+1)%compliments.length
-    say(compliments[compliment])
+    say(compliments[compliment]);nextLine=elapsed+3.45
   }
   if(reduced)paint()
 })
@@ -151,7 +133,7 @@ canvas.onpointermove=e=>target=(e.clientX/w-.5)*2
 canvas.onpointerleave=canvas.onpointerup=()=>target=0
 function fallback(){
   cat=null;still.hidden=false;canvas.style.visibility='hidden'
-  if(w&&state==='intro'){age=4;change('ask')}
+  if(w&&state==='intro'){age=3;change('ask')}
   fallbackFrame()
 }
 try{cat=kitten(canvas)}catch(error){console.error(error);fallback()}
